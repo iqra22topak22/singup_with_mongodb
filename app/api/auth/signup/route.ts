@@ -19,6 +19,8 @@ import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
 import { generateToken } from "@/lib/jwt";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: NextRequest) {
   try {
     // Parse the JSON body from the request
@@ -87,6 +89,12 @@ export async function POST(request: NextRequest) {
       name: name.trim(),
       email: email.toLowerCase().trim(),
       password,
+    });
+
+    console.log("User created successfully:", {
+      id: user._id,
+      name: user.name,
+      email: user.email,
     });
 
     // ── Generate JWT ────────────────────────────────────────────

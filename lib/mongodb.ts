@@ -60,21 +60,19 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   // If a connection attempt is already in progress, wait for it
   if (!cached.promise) {
     const opts = {
-      // Buffer commands prevents Mongoose from buffering operations
-      // until the connection is established
       bufferCommands: false,
     };
 
-    // Start the connection attempt and cache the promise
+    console.log("Connecting to MongoDB...");
     cached.promise = mongoose.connect(MONGODB_URI!, opts);
   }
 
   try {
-    // Wait for the connection to be established
     cached.conn = await cached.promise;
+    console.log("MongoDB connected successfully. Host:", cached.conn.connection.host, "DB:", cached.conn.connection.name);
   } catch (e) {
-    // If connection fails, reset the cache so we can retry
     cached.promise = null;
+    console.error("MongoDB connection failed:", e);
     throw e;
   }
 
